@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced CSS & JavaScript Demo</title>
+  <style>
+    /* Base styling */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      font-size: 1.5rem;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    /* Image Carousel */
+    .carousel {
+      position: relative;
+      max-width: 500px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .btn.left { left: 10px; }
+    .btn.right { right: 10px; }
+
+    /* API Section */
+    #joke-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      background: #f9f9f9;
+    }
+
+    button#new-joke {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header { font-size: 1.2rem; }
+      .carousel { max-width: 90%; }
+    }
+
+    @media (max-width: 480px) {
+      header { font-size: 1rem; padding: 10px; }
+      button#new-joke { font-size: 0.9rem; padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌐 Responsive, Interactive, API Demo</header>
+
+  <!-- Responsive Carousel -->
+  <section>
+    <h2>Image Carousel</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://picsum.photos/id/1015/500/300" alt="Slide 1">
+        <img src="https://picsum.photos/id/1016/500/300" alt="Slide 2">
+        <img src="https://picsum.photos/id/1018/500/300" alt="Slide 3">
+      </div>
+      <button class="btn left">❮</button>
+      <button class="btn right">❯</button>
+    </div>
+  </section>
+
+  <!-- Fetch API Data -->
+  <section>
+    <h2>Random Joke Generator (API Fetch)</h2>
+    <div id="joke-box">Click below to fetch a joke!</div>
+    <button id="new-joke">Get New Joke</button>
+  </section>
+
+  <script>
+    // ------------------ Image Carousel ------------------
+    const slides = document.querySelector('.slides');
+    const slideImages = document.querySelectorAll('.slides img');
+    const prevBtn = document.querySelector('.btn.left');
+    const nextBtn = document.querySelector('.btn.right');
+
+    let index = 0;
+
+    function showSlide(i) {
+      index = (i + slideImages.length) % slideImages.length;
+      slides.style.transform = translateX(${-index * 100}%);
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(index - 1));
+    nextBtn.addEventListener('click', () => showSlide(index + 1));
+
+    // Auto-play every 3 seconds
+    setInterval(() => showSlide(index + 1), 3000);
+
+    // ------------------ Fetch API ------------------
+    const jokeBox = document.getElementById('joke-box');
+    const jokeBtn = document.getElementById('new-joke');
+
+    async function fetchJoke() {
+      try {
+        const res = await fetch("https://official-joke-api.appspot.com/random_joke");
+        const data = await res.json();
+        jokeBox.innerHTML = <strong>${data.setup}</strong><br>${data.punchline};
+      } catch (err) {
+        jokeBox.innerHTML = "⚠ Failed to fetch joke. Try again!";
+      }
+    }
+
+    jokeBtn.addEventListener('click', fetchJoke);
+  </script>
+
+</body>
+</html>
